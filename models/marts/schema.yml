@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fct_nmu
+    description: "Monthly New Member Units (NMU) by club and contract type"
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: club_id
+        tests: [not_null]
+      - name: new_members
+        tests: [not_null]
+
+  - name: fct_revenue
+    description: "Monthly revenue aggregated by club and contract type"
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: club_id
+        tests: [not_null]
+
+  - name: fct_pt_utilization
+    description: "Monthly PT session utilization by trainer and club"
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: trainer_id
+        tests: [not_null]
+      - name: utilization_pct
+        description: "sessions_used / sessions_sold * 100"
+
+  - name: fct_membership_status
+    description: "Current membership status per member with derived lapse detection"
+    columns:
+      - name: member_id
+        tests: [unique, not_null]
+      - name: derived_status
+        tests:
+          - accepted_values:
+              values: ['ACTIVE', 'GRACE', 'LAPSED']
+
+  - name: dim_member
+    description: "Member dimension with contract history and lifetime value"
+    columns:
+      - name: member_id
+        tests: [unique, not_null]
+      - name: email
+        tests: [not_null]
+
+  - name: dim_club
+    description: "Club dimension with aggregated member and revenue stats"
+    columns:
+      - name: club_id
+        tests: [unique, not_null]
+
+  - name: dim_trainer
+    description: "Trainer dimension with session delivery and revenue stats"
+    columns:
+      - name: trainer_id
+        tests: [unique, not_null]

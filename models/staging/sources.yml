@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: crm
+    description: "Raw data from Microsoft Dynamics CRM"
+    schema: crm_mscrm
+    tables:
+      - name: ContactBase
+        description: "Member contact records"
+        columns:
+          - name: ContactId
+            tests: [unique, not_null]
+      - name: SalesOrderBase
+        description: "Membership and PT contracts"
+        columns:
+          - name: SalesOrderId
+            tests: [unique, not_null]
+      - name: SystemUserBase
+        description: "CRM users — sales reps and trainers"
+        columns:
+          - name: SystemUserId
+            tests: [unique, not_null]
+      - name: AccountBase
+        description: "Club / branch records"
+        columns:
+          - name: AccountId
+            tests: [unique, not_null]
+
+  - name: booking
+    description: "Raw booking data from MySQL booking system"
+    schema: booking_db
+    tables:
+      - name: bookings
+        description: "PT and class bookings"
+        columns:
+          - name: booking_id
+            tests: [unique, not_null]
+      - name: trainers
+        description: "Personal trainer profiles"
+        columns:
+          - name: trainer_id
+            tests: [unique, not_null]
+      - name: clubs
+        description: "Club / branch master data"
+        columns:
+          - name: club_id
+            tests: [unique, not_null]
+      - name: pt_packages
+        description: "PT session packages purchased by members"
+        columns:
+          - name: package_id
+            tests: [unique, not_null]
